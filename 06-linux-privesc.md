@@ -67,6 +67,10 @@ cat /etc/sudoers 2>/dev/null
 find / -name '*.bak' -o -name '*.old' -o -name '*.conf' 2>/dev/null | head -30
 find / -name 'id_rsa' -o -name '*.key' -o -name '*.pem' 2>/dev/null
 
+cat file | grep -iE 'password|passwd|pass|secret|token|api_key|auth'
+cat file | grep -i -C 3 "username"
+strings file | grep -i -C 3 "username" 
+
 # ── NETWORK ───────────────────────────────────────────────────────────
 ip addr && ip route
 netstat -tulpn 2>/dev/null || ss -tulpn

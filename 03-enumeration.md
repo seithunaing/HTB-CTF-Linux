@@ -10,6 +10,8 @@
 
 ```bash
 # STEP 1: Fast full port scan — find ALL open ports first
+nmap -sC -sV -O -p- -oA nmap/fullscan $TARGET
+
 sudo nmap -p- --min-rate 5000 -T4 $TARGET -oA nmap/allports
 
 # Parse the results
