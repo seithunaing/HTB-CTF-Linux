@@ -92,6 +92,9 @@ ffuf -u http://$TARGET/FUZZ \
 # feroxbuster — recursive fuzzing (great for deep paths)
 feroxbuster -u http://$TARGET -w /usr/share/seclists/Discovery/Web-Content/common.txt \
   --auto-tune -x php,html,txt --output web/ferox.txt
+
+# directory fuzzing 
+dirsearch -u http://$TARGET -x 404
 ```
 
 ### VHost and Subdomain Fuzzing
